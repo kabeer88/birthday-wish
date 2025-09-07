@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Special Birthday Surprise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      background: #000;
+      transition: background 1s ease, background-image 1s ease;
+    }
+
+    body.party {
+      background: url('wish.jpg.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .headline {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade {
+      animation: fadeIn 1.2s ease-out both;
+    }
+  </style>
+</head>
+
+<body class="flex flex-col items-center justify-center min-h-screen">
+
+  <div id="intro" class="text-center space-y-6">
+    <h1 class="headline text-[36px] sm:text-[46px] md:text-[64px] fade">
+      heyyy its your special day lets celebrate
+    </h1>
+    <button onclick="startCelebration()"
+      class="px-6 py-3 text-lg font-semibold text-white bg-pink-600 rounded-xl shadow-lg hover:bg-pink-700 transition">
+      Celebrate 🎉
+    </button>
+  </div>
+
+  <div id="makeWishContainer" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <button onclick="showWishMessage()"
+      class="px-6 py-3 text-lg font-semibold text-white bg-green-600 rounded-xl shadow-lg hover:bg-green-700 transition">
+      Make a Wish ✨
+    </button>
+  </div>
+
+  <div id="wishMessageContainer" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="headline text-lg max-w-xl mx-auto fade">
+      That’s beautiful! The universe always listens, especially when your intentions come from a place of hope and self-improvement. Stay positive, keep taking steps toward your goals, and trust that good things are aligning for you. Happy birthday, and may your wish come true in the most magical way!
+    </p>
+    <button onclick="showPrediction('sep')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-blue-600 rounded-xl shadow-lg hover:bg-blue-700 transition">
+      Let’s see your upcoming year 🔮
+    </button>
+  </div>
+
+  <!-- Predictions Section -->
+  <div id="prediction-sep" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      📅 September Prediction: Completion of cycles<br>
+      Time to finish pending projects<br>
+      Strong month for reflection, personal closure<br>
+      Good month to plan for next big cycle in life
+    </p>
+    <button onclick="showPrediction('oct')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-oct" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🎯 October Prediction: New beginnings, personal motivation<br>
+      Time to act, start fresh projects, set big goals<br>
+      Strong drive for independence<br>
+      Take the lead in career decisions
+    </p>
+    <button onclick="showPrediction('nov')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-nov" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🌙 November Prediction: Highly intuitive period<br>
+      Good for spiritual work, creative inspiration<br>
+      Avoid confusion by trusting inner guidance<br>
+      Very favorable for decision-making
+    </p>
+    <button onclick="showPrediction('dec')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-dec" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🎉 December Prediction: Communication, celebrations, social activity<br>
+      Good time for networking, creative projects<br>
+      End the year on a positive, joyful note<br>
+      Let go of worries, express gratitude
+    </p>
+    <button onclick="showPrediction('jan')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-jan" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      💕 January Prediction: Relationship and cooperation<br>
+      Time to heal emotional wounds<br>
+      Good month for personal reflection and communication with close people<br>
+      Avoid rushing important decisions
+    </p>
+    <button onclick="showPrediction('feb')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-feb" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🎨 February Prediction: Creative energy flows<br>
+      Expression of emotions, socializing, fun projects<br>
+      Good time for light-hearted activities, connecting with friends<br>
+      Stay careful of scattered energy; don’t lose focus
+    </p>
+    <button onclick="showPrediction('mar')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-mar" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🛠️ March Prediction: Hard work and organizing pending matters<br>
+      Good for tackling long-delayed tasks<br>
+      Building stability before final closure of this cycle<br>
+      Avoid procrastination
+    </p>
+    <button onclick="showPrediction('apr')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-apr" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🌸 April Prediction: Change, letting go of restrictions<br>
+      Good time for travel, freedom, embracing new perspectives<br>
+      Unexpected shifts in career or personal life<br>
+      Be open but avoid reckless decisions
+    </p>
+    <button onclick="showPrediction('may')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-may" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🌼 May Prediction: Care for family, emotional balance<br>
+      Time to help others and express compassion<br>
+      Resolve family conflicts<br>
+      Good month to give back and strengthen personal relationships
+    </p>
+    <button onclick="showPrediction('jun')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-jun" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🔍 June Prediction: Introspection, spiritual growth, study, research<br>
+      Quiet month, useful for reflection<br>
+      Let go of emotional attachments from the past<br>
+      Meditation, journaling, or learning something new is favored
+    </p>
+    <button onclick="showPrediction('jul')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-jul" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      💼 July Prediction: Power and financial assessment<br>
+      Re-assess financial position and career goals<br>
+      Avoid getting stuck in power struggles<br>
+      Very good month for strategic planning
+    </p>
+    <button onclick="showPrediction('aug')"
+      class="px-6 py-3 text-lg font-semibold text-white bg-purple-600 rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Next Month Prediction ➡️
+    </button>
+  </div>
+
+  <div id="prediction-aug" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      🔮 August Prediction: Strong completion energy<br>
+      Time to release relationships, jobs, or situations that no longer serve growth<br>
+      Reflect on life lessons gained<br>
+      Prepare mentally for a fresh start next year
+    </p>
+    <button onclick="showSpecialMessageOption()"
+      class="px-6 py-3 text-lg font-semibold text-white bg-green-600 rounded-xl shadow-lg hover:bg-green-700 transition">
+      Next: Special Message for You 💌
+    </button>
+  </div>
+
+  <div id="special-message-option" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <button onclick="showSpecialMessage()"
+      class="px-6 py-3 text-lg font-semibold text-white bg-pink-600 rounded-xl shadow-lg hover:bg-pink-700 transition">
+      Special Message for You 💌
+    </button>
+  </div>
+
+  <div id="specialMessageContainer" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <p class="text-white text-lg fade">
+      I know I haven't been a good friend to u since we know each other... but I want to make it right for u this time... and i will make it. Thank you for allowing me in your life again. Thank you for creating space for me in your life, it means a lot to me... I will be there whenever you need help regardless of what terms we will be on, you just need to be brave enough to ask me without having second thought, and in case if you ever doubt our friendship, my friendship don’t trust on me.. trust on time.. eventually time will unfold the truth... wishing nothing but the best for you.... lots of warm wishes and love... ❤️
+    </p>
+    <button onclick="showPhotoMemories()"
+      class="px-6 py-3 text-lg font-semibold text-white bg-green-600 rounded-xl shadow-lg hover:bg-green-700 transition">
+      Show Best Photo Memories 📸
+    </button>
+  </div>
+
+  <div id="photoMemoriesContainer" class="hidden text-center space-y-6 max-w-xl mx-auto p-6 bg-black/70 rounded-xl">
+    <h1 class="text-red-600 text-4xl font-bold">ERROR 404</h1>
+    <p class="text-white text-lg fade">kaha se photo memory hogiiiiiiiii.... !!!!!!!!!!!! pending hainnnn</p>
+  </div>
+
+  <audio id="bg-music" src="your-audio-file.mp3" loop></audio>
+
+  <script>
+    function startCelebration() {
+      document.body.classList.add('party');
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('makeWishContainer').style.display = 'block';
+
+      const music = document.getElementById('bg-music');
+      music.currentTime = 0;
+      music.play().catch(err => console.log(err));
+    }
+
+    function showWishMessage() {
+      document.getElementById('makeWishContainer').style.display = 'none';
+      document.getElementById('wishMessageContainer').style.display = 'block';
+    }
+
+    function showPrediction(month) {
+      document.getElementById('wishMessageContainer').style.display = 'none';
+      document.querySelectorAll('[id^="prediction-"]').forEach(el => el.style.display = 'none');
+      document.getElementById(`prediction-${month}`).style.display = 'block';
+    }
+
+    function showSpecialMessageOption() {
+      document.querySelectorAll('[id^="prediction-"]').forEach(el => el.style.display = 'none');
+      document.getElementById('special-message-option').style.display = 'block';
+    }
+
+    function showSpecialMessage() {
+      document.getElementById('special-message-option').style.display = 'none';
+      document.getElementById('specialMessageContainer').style.display = 'block';
+    }
+
+    function showPhotoMemories() {
+      document.getElementById('specialMessageContainer').style.display = 'none';
+      document.getElementById('photoMemoriesContainer').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
